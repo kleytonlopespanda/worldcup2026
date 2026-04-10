@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;900&family=Barlow:wght@400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Barlow', sans-serif;
+  background: #f4f5f7;
+  color: #0a0f1e;
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #0a0f1e, #12203a);
+  border-bottom: 4px solid #f0a500;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+
+  .trophy { font-size: 2rem; }
+
+  h1 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: #fff;
+    text-transform: uppercase;
+  }
+
+  p {
+    font-size: 0.75rem;
+    color: #f0a500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .dates {
+    margin-left: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: rgba(255,255,255,0.6);
+  }
+}
+
+/* Tabs */
+.tabs {
+  background: #fff;
+  border-bottom: 1px solid #e2e5ea;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+
+  button {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: none;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.2s;
+
+    &:hover { color: #006847; }
+    &.active { color: #006847; border-bottom-color: #006847; }
+  }
+}
+
+/* Loading / Erro */
+.loading, .error {
+  text-align: center;
+  padding: 3rem;
+  color: #6b7280;
+}
+.error { color: #b91c1c; }
+
+/* Conteúdo */
+main {
+  flex: 1;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem;
+  width: 100%;
+}
+
+/* Seletor de grupo */
+.group-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+
+  button {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 0.4rem 0.9rem;
+    border-radius: 20px;
+    border: 2px solid #e2e5ea;
+    background: #fff;
+    cursor: pointer;
+    color: #6b7280;
+    transition: all 0.15s;
+
+    &:hover { border-color: #006847; color: #006847; }
+    &.active { background: #006847; border-color: #006847; color: #fff; }
+  }
+}
+
+/* Grid de jogos */
+.matches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+}
+
+/* Card do jogo */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  overflow: hidden;
+  transition: transform 0.15s;
+
+  &:hover { transform: translateY(-2px); }
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: #f4f5f7;
+  border-bottom: 1px solid #e2e5ea;
+  font-size: 0.75rem;
+  color: #6b7280;
+
+  .badge {
+    margin-left: auto;
+    background: #e5e7eb;
+    padding: 0.2rem 0.6rem;
+    border-radius: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}
+
+.card-body {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.2rem;
+  gap: 0.8rem;
+}
+
+.team {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+
+  &.home { justify-content: flex-end; }
+  &.away { justify-content: flex-start; }
+}
+
+.score {
+  background: #12203a;
+  color: #fff;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  min-width: 60px;
+  text-align: center;
+}
+
+.card-venue {
+  padding: 0.5rem 1.2rem 0.7rem;
+  font-size: 0.75rem;
+  color: #9ca3af;
+  border-top: 1px solid #e2e5ea;
+}
+
+/* Footer */
+footer {
+  background: #0a0f1e;
+  color: rgba(255,255,255,0.4);
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

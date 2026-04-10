@@ -1,0 +1,120 @@
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <span class="trophy">🏆</span>
+    <div>
+      <h1>Copa do Mundo FIFA 2026</h1>
+      <p>Canadá · México · Estados Unidos</p>
+    </div>
+    <span class="dates">11 JUN — 19 JUL 2026</span>
+  </header>
+
+  <!-- TABS -->
+  <nav class="tabs">
+    <button [class.active]="activeTab() === 'grupos'"
+            (click)="setTab('grupos')">
+      ⚽ Fase de Grupos
+    </button>
+    <button [class.active]="activeTab() === 'eliminatorias'"
+            (click)="setTab('eliminatorias')">
+      🥊 Fase Eliminatória
+    </button>
+  </nav>
+
+  <!-- LOADING -->
+  @if (isLoading()) {
+    <div class="loading">
+      <p>Carregando jogos...</p>
+    </div>
+  }
+
+  <!-- ERRO -->
+  @if (error()) {
+    <div class="error">
+      ⚠️ {{ error() }}
+    </div>
+  }
+
+  @if (!isLoading() && !error()) {
+    <main>
+
+      <!-- FASE DE GRUPOS -->
+      @if (activeTab() === 'grupos') {
+        <section>
+          <div class="group-selector">
+            @for (g of GROUPS; track g) {
+              <button [class.active]="selectedGroup() === g"
+                      (click)="setGroup(g)">
+                {{ g }}
+              </button>
+            }
+          </div>
+
+          <div class="matches">
+            @for (match of currentGroupMatches(); track match.id) {
+              <div class="card">
+                <div class="card-meta">
+                  <span>#{{ match.matchNumber }}</span>
+                  <span>{{ formatDate(match.matchDate) }} · {{ formatTime(match.matchDate) }}</span>
+                  <span class="badge">{{ statusLabel(match.status) }}</span>
+                </div>
+                <div class="card-body">
+                  <div class="team home">
+                    <span>{{ match.homeFlag }}</span>
+                    <span>{{ match.homeTeam }}</span>
+                  </div>
+                  <div class="score">{{ scoreDisplay(match) }}</div>
+                  <div class="team away">
+                    <span>{{ match.awayTeam }}</span>
+                    <span>{{ match.awayFlag }}</span>
+                  </div>
+                </div>
+                <div class="card-venue">
+                  📍 {{ match.stadium }}, {{ match.city }}
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+      <!-- FASE ELIMINATÓRIA -->
+      @if (activeTab() === 'eliminatorias') {
+        <section>
+          <div class="matches">
+            @for (match of eliminatoryMatches(); track match.id) {
+              <div class="card">
+                <div class="card-meta">
+                  <span>#{{ match.matchNumber }}</span>
+                  <span>{{ match.groupName }}</span>
+                  <span>{{ formatDate(match.matchDate) }}</span>
+                </div>
+                <div class="card-body">
+                  <div class="team home">
+                    <span>{{ match.homeFlag }}</span>
+                    <span>{{ match.homeTeam }}</span>
+                  </div>
+                  <div class="score">{{ scoreDisplay(match) }}</div>
+                  <div class="team away">
+                    <span>{{ match.awayTeam }}</span>
+                    <span>{{ match.awayFlag }}</span>
+                  </div>
+                </div>
+                <div class="card-venue">
+                  📍 {{ match.stadium }}, {{ match.city }}
+                </div>
+              </div>
+            }
+          </div>
+        </section>
+      }
+
+    </main>
+  }
+
+  <footer>
+    Copa do Mundo FIFA 2026 · 48 seleções · 104 jogos
+  </footer>
+
+</div>
